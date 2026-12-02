@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SWEN.AI MCP — Brazilian AI intelligence for agents</title>
-  <meta name="description" content="Connect AI agents to Brazilian AI news, model rankings, tools and tutorials through the free public SWEN.AI MCP endpoint.">
+  <title>Specs MCP — Brazilian AI intelligence for agents</title>
+  <meta name="description" content="Connect AI agents to Brazilian AI news, model rankings, tools and tutorials through the free public Specs MCP endpoint.">
   <meta name="theme-color" content="#500c35">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://luisroquette-labs.github.io/swen-mcp-server/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SWEN.AI MCP Server">
+  <meta property="og:site_name" content="Specs MCP Server">
   <meta property="og:title" content="Brazilian AI intelligence. Callable by your agents.">
   <meta property="og:description" content="Seven public MCP tools. No API key. One endpoint.">
   <meta property="og:url" content="https://luisroquette-labs.github.io/swen-mcp-server/">
-  <meta property="og:image" content="https://swen.ia.br/api/og/guia?title=SWEN.AI+MCP+Server&amp;badge=Open+Source">
+  <meta property="og:image" content="https://specs.ia.br/api/og/guia?title=Specs+MCP+Server&amp;badge=Open+Source">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SWEN.AI MCP Server">
+  <meta name="twitter:title" content="Specs MCP Server">
   <meta name="twitter:description" content="Brazilian AI news, models, rankings, tools and tutorials for MCP-compatible agents.">
-  <meta name="twitter:image" content="https://swen.ia.br/api/og/guia?title=SWEN.AI+MCP+Server&amp;badge=Open+Source">
+  <meta name="twitter:image" content="https://specs.ia.br/api/og/guia?title=Specs+MCP+Server&amp;badge=Open+Source">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23260619'/%3E%3Cg fill='%23ec008c' transform='rotate(-38 32 32)'%3E%3Crect x='27' y='10' width='14' height='14' rx='3'/%3E%3Crect x='17' y='25' width='14' height='14' rx='3'/%3E%3Crect x='33' y='40' width='14' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
@@ -25,7 +25,7 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "SWEN.AI MCP Server",
+      "name": "Specs MCP Server",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any MCP-compatible client",
       "softwareVersion": "1.0.0",
@@ -33,7 +33,7 @@
       "url": "https://luisroquette-labs.github.io/swen-mcp-server/",
       "codeRepository": "https://github.com/luisroquette-labs/swen-mcp-server",
       "license": "https://opensource.org/license/mit",
-      "author": { "@type": "Organization", "name": "SWEN.AI", "url": "https://swen.ia.br" },
+      "author": { "@type": "Organization", "name": "Specs", "url": "https://specs.ia.br" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     }
   </script>
@@ -44,7 +44,7 @@
 
   <header class="site-header" data-header>
     <div class="shell nav-row">
-      <a class="brand" href="#top" aria-label="SWEN.AI MCP home"><span class="brand-mark" aria-hidden="true"><i></i></span><strong>swen.<em>ai</em></strong><small>/mcp</small></a>
+      <a class="brand" href="#top" aria-label="Specs MCP home"><span class="brand-mark" aria-hidden="true"><i></i></span><strong>Specs</strong><small>/mcp</small></a>
       <nav aria-label="Main navigation">
         <a href="#tools">Tools</a>
         <a href="#architecture">Architecture</a>
@@ -61,14 +61,14 @@
         <div class="hero-copy reveal">
           <p class="eyebrow"><i></i> PUBLIC MCP ENDPOINT · BRAZIL</p>
           <h1>Brazilian AI<br>intelligence.<br><em>Callable by agents.</em></h1>
-          <p class="lede">Give MCP-compatible clients structured access to SWEN.AI news, model data, rankings, tools and tutorials — no API key required.</p>
+          <p class="lede">Give MCP-compatible clients structured access to Specs news, model data, rankings, tools and tutorials — no API key required.</p>
           <div class="actions">
             <a class="button primary" href="#connect">Connect in 30 seconds <span aria-hidden="true">↓</span></a>
             <a class="button ghost" href="https://github.com/luisroquette-labs/swen-mcp-server">Audit the source <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <div class="agent-console reveal delay-1" aria-label="Example SWEN.AI MCP tool request">
+        <div class="agent-console reveal delay-1" aria-label="Example Specs MCP tool request">
           <div class="console-top"><span></span><span></span><span></span><small>AGENT / TOOL CALL</small></div>
           <div class="console-tabs" role="tablist" aria-label="Example MCP tool calls">
             <button id="console-tab-ranking" type="button" role="tab" aria-selected="true" aria-controls="console-panel" tabindex="0" data-console-view="ranking">Ranking</button>
@@ -100,7 +100,7 @@
     <section class="tools section" id="tools">
       <div class="shell section-heading reveal">
         <p class="section-label">01 / TOOL REGISTRY</p>
-        <div><h2>Seven ways to make<br><em>an agent better informed.</em></h2><p>Every tool validates input, reads the same public data behind SWEN.AI and returns a stable JSON contract.</p></div>
+        <div><h2>Seven ways to make<br><em>an agent better informed.</em></h2><p>Every tool validates input, reads the same public data behind Specs and returns a stable JSON contract.</p></div>
       </div>
       <div class="shell tool-grid">
         <article class="tool-card feature reveal"><div><span>NEWS</span><small>01</small></div><h3>Search what<br>just happened.</h3><code>search_news</code><p>Recent published AI news with summaries and canonical links.</p></article>
@@ -108,7 +108,7 @@
         <article class="tool-card reveal delay-2"><div><span>MODELS</span><small>03</small></div><h3>List the field.</h3><code>list_ai_models</code><p>Pricing, context windows and speed from the model catalog.</p></article>
         <article class="tool-card reveal"><div><span>MODEL</span><small>04</small></div><h3>Inspect one model.</h3><code>get_model</code><p>Fetch a single model's structured public profile.</p></article>
         <article class="tool-card ranking reveal delay-1"><div><span>RANKING</span><small>05</small></div><h3>See who leads.</h3><code>get_intelligence_ranking</code><p>Canonical Artificial Analysis Intelligence Index ordering, deduplicated by model family.</p></article>
-        <article class="tool-card reveal delay-2"><div><span>DIRECTORY</span><small>06</small></div><h3>Find an AI tool.</h3><code>search_tools</code><p>Search pricing, ratings and categories in the SWEN.AI directory.</p></article>
+        <article class="tool-card reveal delay-2"><div><span>DIRECTORY</span><small>06</small></div><h3>Find an AI tool.</h3><code>search_tools</code><p>Search pricing, ratings and categories in the Specs directory.</p></article>
         <article class="tool-card reveal delay-3"><div><span>LEARN</span><small>07</small></div><h3>List practical guides.</h3><code>list_tutorials</code><p>Browse published tutorials and learning resources.</p></article>
       </div>
     </section>
@@ -119,9 +119,9 @@
         <h2>Portal. API. MCP.<br><em>One editorial truth.</em></h2>
       </div>
       <div class="shell system-map reveal delay-1">
-        <div class="source-node"><span>SWEN.AI</span><strong>POSTGRES</strong><small>public read contracts</small></div>
+        <div class="source-node"><span>Specs</span><strong>POSTGRES</strong><small>public read contracts</small></div>
         <div class="map-line"><i></i><span>fetchers</span><i></i><span>mappers</span><i></i></div>
-        <div class="surface-grid"><article><span>WEB</span><strong>swen.ia.br</strong></article><article><span>REST</span><strong>/api/v1</strong></article><article class="active"><span>MCP</span><strong>/api/mcp</strong></article></div>
+        <div class="surface-grid"><article><span>WEB</span><strong>specs.ia.br</strong></article><article><span>REST</span><strong>/api/v1</strong></article><article class="active"><span>MCP</span><strong>/api/mcp</strong></article></div>
       </div>
       <div class="shell architecture-notes">
         <p class="reveal"><span>01</span><strong>Thin wrappers</strong><small>Business rules stay in shared fetchers and mappers.</small></p>
@@ -151,13 +151,13 @@
 
     <section class="connect section" id="connect">
       <div class="shell connect-layout">
-        <div class="connect-copy reveal"><p class="section-label">04 / CONNECT</p><h2>One endpoint.<br><em>Nothing to install.</em></h2><p>Add the hosted URL to any client that supports remote MCP servers.</p><a href="https://swen.ia.br/developers">Need REST API access? <span aria-hidden="true">↗</span></a></div>
+        <div class="connect-copy reveal"><p class="section-label">04 / CONNECT</p><h2>One endpoint.<br><em>Nothing to install.</em></h2><p>Add the hosted URL to any client that supports remote MCP servers.</p><a href="https://specs.ia.br/developers">Need REST API access? <span aria-hidden="true">↗</span></a></div>
         <div class="config-panel reveal delay-1">
           <div class="config-top"><span>MCP CONFIGURATION</span><small>JSON</small></div>
           <pre><code data-config>{
   "mcpServers": {
     "swen-ai": {
-      "url": "https://swen.ia.br/api/mcp"
+      "url": "https://specs.ia.br/api/mcp"
     }
   }
 }</code></pre>
@@ -166,9 +166,9 @@
       </div>
     </section>
 
-    <section class="final-cta"><div class="shell reveal"><p>BRAZILIAN AI INTELLIGENCE · FOR AGENTS</p><h2>Give your agent<br><em>a better source.</em></h2><a class="button primary" href="#connect">Connect to SWEN.AI <span aria-hidden="true">↗</span></a></div></section>
+    <section class="final-cta"><div class="shell reveal"><p>BRAZILIAN AI INTELLIGENCE · FOR AGENTS</p><h2>Give your agent<br><em>a better source.</em></h2><a class="button primary" href="#connect">Connect to Specs <span aria-hidden="true">↗</span></a></div></section>
   </main>
 
-  <footer><div class="shell footer-grid"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span><strong>swen.<em>ai</em></strong><small>/mcp</small></a><p>Public AI intelligence for MCP-compatible agents.</p><nav aria-label="Footer navigation"><a href="https://swen.ia.br">Portal</a><a href="https://swen.ia.br/developers">REST API</a><a href="https://github.com/luisroquette-labs/swen-mcp-server">Source</a></nav></div><div class="shell footer-meta"><span>© <span data-year></span> SWEN.AI</span><span>Reference source by Luis Roquette · MIT</span></div></footer>
+  <footer><div class="shell footer-grid"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span><strong>Specs</strong><small>/mcp</small></a><p>Public AI intelligence for MCP-compatible agents.</p><nav aria-label="Footer navigation"><a href="https://specs.ia.br">Portal</a><a href="https://specs.ia.br/developers">REST API</a><a href="https://github.com/luisroquette-labs/swen-mcp-server">Source</a></nav></div><div class="shell footer-meta"><span>© <span data-year></span> Specs</span><span>Reference source by Luis Roquette · MIT</span></div></footer>
 </body>
 </html>

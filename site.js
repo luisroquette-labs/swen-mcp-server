@@ -56,7 +56,7 @@ const consoleViews = {
     response: `[
   {
     "title": "…", "summary": "…",
-    "publishedAt": "…", "url": "https://swen.ia.br/noticia/…"
+    "publishedAt": "…", "url": "https://specs.ia.br/noticia/…"
   }
 ]`,
   },
@@ -66,7 +66,7 @@ const consoleViews = {
     response: `[
   {
     "name": "…", "category": "…", "pricingModel": "…",
-    "hasApi": true, "url": "https://swen.ia.br/ferramentas/…"
+    "hasApi": true, "url": "https://specs.ia.br/ferramentas/…"
   }
 ]`,
   },
