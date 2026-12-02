@@ -20,11 +20,10 @@ const snippets = [
   html.match(/<code data-config>([\s\S]*?)<\/code>/)?.[1],
   readme.match(/```json\r?\n([\s\S]*?)\r?\n```/)?.[1],
 ];
-for (const snippet of snippets) {
-  const endpoint = JSON.parse(snippet ?? 'null')?.mcpServers?.['swen-ai']?.url;
-  if (endpoint !== 'https://specs.ia.br/api/mcp') {
-    throw new Error('Public MCP setup must target the current Specs endpoint');
-  }
+const directEndpoint = readme.match(/^```\r?\n([^\r\n]+)\r?\n```$/m)?.[1];
+const configuredEndpoints = snippets.map((snippet) => JSON.parse(snippet ?? 'null')?.mcpServers?.['swen-ai']?.url);
+if ([directEndpoint, ...configuredEndpoints].some((endpoint) => endpoint !== 'https://specs.ia.br/api/mcp')) {
+  throw new Error('Public MCP setup must target the current Specs endpoint');
 }
 await Promise.all(refs.map((ref) => access(resolve(root, ref))));
 console.log(`Site validation passed: one H1, ${ids.length} unique IDs, three console tabs, exact ranking field, no missing assets`);
