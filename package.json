@@ -2,7 +2,7 @@
   "name": "swen-ai-mcp-server-reference",
   "version": "1.0.0",
   "private": true,
-  "description": "Reference source for the SWEN.AI public MCP server (hosted at https://swen.ia.br/api/mcp)",
+  "description": "Reference source for the Specs public MCP server at https://specs.ia.br/api/mcp",
   "license": "MIT",
   "type": "module",
   "scripts": {
