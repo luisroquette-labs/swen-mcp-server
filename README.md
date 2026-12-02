@@ -1,4 +1,4 @@
-# SWEN.AI MCP Server (reference source)
+# Specs MCP Server (reference source)
 
 [![Product site](https://img.shields.io/badge/product%20site-live-EC008C?style=flat-square)](https://luisroquette-labs.github.io/swen-mcp-server/)
 
@@ -7,10 +7,10 @@ behind the public [Model Context Protocol](https://modelcontextprotocol.io)
 (MCP) server hosted at:
 
 ```
-https://swen.ia.br/api/mcp
+https://specs.ia.br/api/mcp
 ```
 
-[SWEN.AI](https://swen.ia.br) is a Brazilian portal covering AI news, model
+[Specs](https://specs.ia.br), formerly SWEN.AI, is a Brazilian portal covering AI news, model
 benchmarks, tools and tutorials. This MCP server exposes that data to AI
 agents and MCP-compatible clients (Claude, Claude Code, etc.) with **no API
 key required** (IP-based rate limiting only).
@@ -31,7 +31,7 @@ there is nothing to install or run locally.
 {
   "mcpServers": {
     "swen-ai": {
-      "url": "https://swen.ia.br/api/mcp"
+      "url": "https://specs.ia.br/api/mcp"
     }
   }
 }
@@ -76,8 +76,8 @@ they may lag the deployed version slightly.
 
 ## Also see
 
-- REST API docs (API key required, higher rate limits): https://swen.ia.br/developers
-- Full portal: https://swen.ia.br
+- REST API docs (API key required, higher rate limits): https://specs.ia.br/developers
+- Full portal: https://specs.ia.br
 
 ## Security
 
@@ -87,7 +87,7 @@ This repo deliberately **excludes**:
 - Any environment variable, credential, or internal Supabase project
   reference beyond the two values that are public by design:
   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (already
-  shipped in every page's browser bundle on swen.ia.br; access is governed
+  shipped in every page's browser bundle on specs.ia.br; access is governed
   by Postgres Row Level Security, not by keeping this value secret).
 
 If you believe you've found a security issue with the hosted endpoint,
