@@ -77,9 +77,9 @@
           </div>
           <div class="console-body" id="console-panel" role="tabpanel" aria-labelledby="console-tab-ranking" aria-live="polite">
             <p><span>agent</span><b data-console-prompt>Which models lead the intelligence ranking?</b></p>
-            <div class="route"><i></i><b>swen-ai</b><code data-console-tool>get_intelligence_ranking</code></div>
+            <div class="route"><i></i><b>specs</b><code data-console-tool>get_intelligence_ranking</code></div>
             <pre><code data-console-response>{
-  "source": "Artificial Analysis",
+  "source": "Artificial Analysis Intelligence Index",
   "ranking": [
     { "rank": 1, "name": "…", "vendor": "…", "score": 0, "url": "…" },
     { "rank": 2, "name": "…", "vendor": "…", "score": 0, "url": "…" }
@@ -107,7 +107,7 @@
         <article class="tool-card reveal delay-1"><div><span>ARTICLE</span><small>02</small></div><h3>Fetch one story.</h3><code>get_news_article</code><p>Retrieve a published article by slug.</p></article>
         <article class="tool-card reveal delay-2"><div><span>MODELS</span><small>03</small></div><h3>List the field.</h3><code>list_ai_models</code><p>Pricing, context windows and speed from the model catalog.</p></article>
         <article class="tool-card reveal"><div><span>MODEL</span><small>04</small></div><h3>Inspect one model.</h3><code>get_model</code><p>Fetch a single model's structured public profile.</p></article>
-        <article class="tool-card ranking reveal delay-1"><div><span>RANKING</span><small>05</small></div><h3>See who leads.</h3><code>get_intelligence_ranking</code><p>Canonical Artificial Analysis Intelligence Index ordering, deduplicated by model family.</p></article>
+        <article class="tool-card ranking reveal delay-1"><div><span>RANKING</span><small>05</small></div><h3>See who leads.</h3><code>get_intelligence_ranking</code><p>The published Specs ranking from the Artificial Analysis Intelligence Index.</p></article>
         <article class="tool-card reveal delay-2"><div><span>DIRECTORY</span><small>06</small></div><h3>Find an AI tool.</h3><code>search_tools</code><p>Search pricing, ratings and categories in the Specs directory.</p></article>
         <article class="tool-card reveal delay-3"><div><span>LEARN</span><small>07</small></div><h3>List practical guides.</h3><code>list_tutorials</code><p>Browse published tutorials and learning resources.</p></article>
       </div>
@@ -156,7 +156,7 @@
           <div class="config-top"><span>MCP CONFIGURATION</span><small>JSON</small></div>
           <pre><code data-config>{
   "mcpServers": {
-    "swen-ai": {
+    "specs": {
       "url": "https://specs.ia.br/api/mcp"
     }
   }

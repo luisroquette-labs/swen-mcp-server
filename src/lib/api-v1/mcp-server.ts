@@ -20,13 +20,13 @@ function errorResult(message: string) {
 }
 
 export function createMcpServer(): McpServer {
-  const server = new McpServer({ name: 'swen-ai', version: '1.0.0' })
+  const server = new McpServer({ name: 'swen-ai', title: 'Specs', version: '1.0.0' })
 
   server.registerTool(
     'search_news',
     {
       title: 'Search AI News',
-      description: 'List recent AI news articles from SWEN.AI (Brazilian AI news portal). Returns summary + canonical link, never the full article body.',
+      description: 'List recent AI news from Specs, the Brazilian AI news portal. Returns the summary and canonical link.',
       inputSchema: {
         limit: z.number().int().min(1).max(50).optional().describe('Max results (default 20)'),
         offset: z.number().int().min(0).optional().describe('Pagination offset (default 0)'),
@@ -57,7 +57,7 @@ export function createMcpServer(): McpServer {
     'list_ai_models',
     {
       title: 'List AI Models',
-      description: 'List AI model catalog: pricing, context window, speed. From SWEN.AI benchmark database.',
+      description: 'List AI models with pricing, context window, and speed from the Specs benchmark database.',
       inputSchema: {
         limit: z.number().int().min(1).max(200).optional().describe('Max results (default 50)'),
         offset: z.number().int().min(0).optional().describe('Pagination offset (default 0)'),
@@ -88,7 +88,7 @@ export function createMcpServer(): McpServer {
     {
       title: 'Get AI Intelligence Ranking',
       description:
-        'The current AI model intelligence ranking (Artificial Analysis Intelligence Index), deduplicated by model family — one entry per model at its best configuration. Identical ordering to swen.ia.br/ranking and the SWEN.AI iOS app.',
+        'Artificial Analysis Intelligence Index in this reference implementation, deduplicated by model family. The published ranking is at https://specs.ia.br/ranking.',
       inputSchema: { limit: z.number().int().min(1).max(100).optional().describe('Max results (default 30)') },
     },
     async ({ limit }) => {
@@ -104,7 +104,7 @@ export function createMcpServer(): McpServer {
     'search_tools',
     {
       title: 'Search AI Tools',
-      description: 'AI tools directory: pricing, ratings, categories. From SWEN.AI.',
+      description: 'AI tools directory from Specs with pricing, ratings, and categories.',
       inputSchema: {
         limit: z.number().int().min(1).max(200).optional().describe('Max results (default 50)'),
         offset: z.number().int().min(0).optional().describe('Pagination offset (default 0)'),
@@ -120,7 +120,7 @@ export function createMcpServer(): McpServer {
     'list_tutorials',
     {
       title: 'List AI Tutorials',
-      description: 'Tutorials and guides directory. From SWEN.AI.',
+      description: 'Tutorials and guides from Specs.',
       inputSchema: {
         limit: z.number().int().min(1).max(100).optional().describe('Max results (default 30)'),
         offset: z.number().int().min(0).optional().describe('Pagination offset (default 0)'),
