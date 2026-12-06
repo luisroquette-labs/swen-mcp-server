@@ -15,29 +15,27 @@ benchmarks, tools and tutorials. This MCP server exposes that data to AI
 agents and MCP-compatible clients (Claude, Claude Code, etc.) with **no API
 key required** (IP-based rate limiting only).
 
-## This is not a runnable standalone package
+## Reference implementation
 
-The files here are copied verbatim from our private production monorepo so
-that developers can **read, audit, and understand** exactly what the hosted
-endpoint does. Authentication, rate-limiting, and infrastructure code are
-intentionally **not included** — see [Security](#security) below.
-
-To use the server, connect your MCP client directly to the hosted endpoint;
-there is nothing to install or run locally.
+This repository shows the MCP tool registration, data reads, and response
+mapping. The hosted endpoint provides the current production behavior. See
+[Security](#security) for details.
 
 ### Connecting an MCP client
 
 ```json
 {
   "mcpServers": {
-    "swen-ai": {
+    "specs": {
       "url": "https://specs.ia.br/api/mcp"
     }
   }
 }
 ```
 
-## Available tools
+Existing client configurations can keep their `swen-ai` alias and use the Specs endpoint above.
+
+## Tools on the hosted service
 
 | Tool | Description |
 |---|---|
@@ -45,7 +43,7 @@ there is nothing to install or run locally.
 | `get_news_article` | Fetch a single news article by slug |
 | `list_ai_models` | List tracked AI models |
 | `get_model` | Fetch a single AI model by slug |
-| `get_intelligence_ranking` | Get the canonical Artificial Analysis Intelligence Index ranking |
+| `get_intelligence_ranking` | Get the published Artificial Analysis Intelligence Index ranking |
 | `search_tools` | Search/list AI tools in the directory |
 | `list_tutorials` | List tutorials |
 
@@ -63,16 +61,16 @@ src/lib/api-v1/
   mappers.ts        DB row → public contract mapping
   types.ts          public contract types (NewsItem, ModelItem, ...)
 src/lib/ranking/
-  fetch-aa.ts       canonical Artificial Analysis ranking logic (dedup + sort)
+  fetch-aa.ts       reference ranking logic (dedup + sort)
 src/lib/benchmark/
   freshness.ts      filters out stale benchmark scores
 src/lib/i18n/
   config.ts         locale constants used by the mappers
 ```
 
-These are copied from the production repo, with code comments moved to
-[architecture decision records](docs/adr/). They are kept in sync manually;
-they may lag the deployed version slightly.
+This source snapshot is maintained manually and can lag the hosted service.
+The [historical architecture decisions](docs/adr/) describe earlier versions
+under the SWEN brand.
 
 ## Also see
 

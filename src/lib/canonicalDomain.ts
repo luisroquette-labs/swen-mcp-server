@@ -1,6 +1,6 @@
-export const CANONICAL_DOMAIN = 'https://swen.ia.br';
+export const CANONICAL_DOMAIN = 'https://specs.ia.br';
 export const INSTAGRAM_HANDLE = '@swen.ia.br';
-export const SITE_URL = 'swen.ia.br';
+export const SITE_URL = 'specs.ia.br';
 export const EMAIL_CONTACT = 'contato@swen.ia.br';
 export const OG_IMAGE_URL = `${CANONICAL_DOMAIN}/og-image.png`;
 export const LOGO_URL = `${CANONICAL_DOMAIN}/pwa-512x512.png`;
