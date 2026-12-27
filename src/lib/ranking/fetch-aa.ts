@@ -31,15 +31,6 @@ export interface BenchmarkTopRow {
   score: number
 }
 
-async function fetchActiveModels(): Promise<ModelInfo[]> {
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/ai_models?select=id,slug,nome,empresa,logo_url&status=eq.ativo&limit=1500`,
-    fetchOptions,
-  )
-  if (!res.ok) return []
-  return res.json()
-}
-
 async function fetchBenchmarkScores(
   benchmarkName: string,
   limit = 100,
@@ -121,9 +112,7 @@ export interface RankingAAData {
 }
 
 export async function fetchRankingAAData(): Promise<RankingAAData> {
-  const models = await fetchActiveModels()
   const llmTypes = new Set(['texto', 'text', 'llm'])
-  const llmModels = models.filter((m) => llmTypes.has((m as ModelInfo & { tipo?: string }).empresa ? '' : ''))
   const modelsRes = await fetch(
     `${SUPABASE_URL}/rest/v1/ai_models?select=id,slug,nome,empresa,logo_url,tipo,velocidade_tokens_s,latencia_ttft,latencia_ttfa_s,preco_input_1m,context_window&status=eq.ativo&limit=1500`,
     fetchOptions,
@@ -140,7 +129,6 @@ export async function fetchRankingAAData(): Promise<RankingAAData> {
   > = modelsRes.ok ? await modelsRes.json() : []
 
   const llmList = fullModels.filter((m) => llmTypes.has(m.tipo))
-  void llmModels
 
   const [
     intelligenceScores,
