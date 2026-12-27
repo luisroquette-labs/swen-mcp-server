@@ -109,6 +109,7 @@ export interface RankingAAData {
   totalModels: number
   totalActiveLLMs: number
   lastSyncDate: string | null
+  lastSyncUnavailable: boolean
 }
 
 export async function fetchRankingAAData(): Promise<RankingAAData> {
@@ -165,17 +166,18 @@ export async function fetchRankingAAData(): Promise<RankingAAData> {
   ])
 
   let lastSyncDate: string | null = null
+  let lastSyncUnavailable = false
   try {
     const syncRes = await fetch(
       `${SUPABASE_URL}/rest/v1/ai_benchmarks?select=updated_at&benchmark_nome=eq.AA%20Intelligence%20Index&order=updated_at.desc&limit=1`,
       fetchOptions,
     )
-    if (syncRes.ok) {
-      const arr = await syncRes.json()
-      lastSyncDate = arr[0]?.updated_at ?? null
-    }
-  } catch {
-
+    if (!syncRes.ok) throw new Error(`HTTP ${syncRes.status}`)
+    const arr = await syncRes.json()
+    lastSyncDate = arr[0]?.updated_at ?? null
+  } catch (error) {
+    console.error('[ranking] Last sync date unavailable:', error)
+    lastSyncUnavailable = true
   }
 
   const speedSorted = [...fullModels]
@@ -229,6 +231,7 @@ export async function fetchRankingAAData(): Promise<RankingAAData> {
     totalModels: fullModels.length,
     totalActiveLLMs: llmList.length,
     lastSyncDate,
+    lastSyncUnavailable,
   }
 }
 

@@ -11,15 +11,18 @@ const fetchOptions: RequestInit = {
 }
 
 async function restGet<T>(path: string, rangeHeader?: string): Promise<T[]> {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-    ...fetchOptions,
-    headers: { ...fetchOptions.headers, ...(rangeHeader ? { Range: rangeHeader } : {}) },
-  })
-  if (!res.ok) {
-    console.error(`[api-v1] restGet falhou: ${path} → ${res.status}`)
-    return []
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      ...fetchOptions,
+      headers: { ...fetchOptions.headers, ...(rangeHeader ? { Range: rangeHeader } : {}) },
+    })
+    if (res.status === 416) return []
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return await res.json()
+  } catch (error) {
+    console.error(`[api-v1] restGet falhou: ${path}`, error)
+    throw new Error('Data source temporarily unavailable. Please try again shortly.')
   }
-  return res.json()
 }
 
 const NEWS_FIELDS = 'slug,titulo,subtitulo,categoria,data_publicacao,updated_at,fonte,imagem_url'
