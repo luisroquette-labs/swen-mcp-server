@@ -12,4 +12,4 @@ Sort by score descending, then cleaned model name ascending. Strip vendor prefix
 
 ## Consequences
 
-Changing names, sort order, or family keys requires a cross client parity check. The current top N fetchers use finite score limits, so very large or duplicate heavy data sets may need a different pagination strategy; see the issue for that risk.
+Changing names, sort order, or family keys requires a cross client parity check. The top N fetchers read every score page before removing duplicates, so a list is short only when there are not enough model families.

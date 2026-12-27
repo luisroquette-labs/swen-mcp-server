@@ -8,6 +8,7 @@ process.env.NEXT_PUBLIC_SUPABASE_URL = origin
 process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'fixture'
 const { fetchRankingAAData } = await import('../src/lib/ranking/fetch-aa.ts')
 const { createMcpServer } = await import('../src/lib/api-v1/mcp-server.ts')
+const { fetchIntelligenceRanking } = await import('../src/lib/api-v1/fetchers.ts')
 
 async function withFetch(respond, run) {
   const original = globalThis.fetch
@@ -118,3 +119,45 @@ for (const [failure, respond] of Object.entries(failures)) {
     assert.equal(errors.length, 1)
   })
 }
+
+const SERVER_ROW_CAP = 1000
+
+function duplicateHeavySource(variants, families) {
+  const variantModels = Array.from({ length: variants }, (_, i) => ({ id: `v${i}`, slug: `alfa-${i}`, nome: `Alfa (${i})`, empresa: 'Empresa', tipo: 'texto' }))
+  const familyModels = Array.from({ length: families }, (_, i) => ({ id: `f${i}`, slug: `familia-${i}`, nome: `Familia ${i}`, empresa: 'Empresa', tipo: 'texto' }))
+  const allModels = [...variantModels, ...familyModels]
+  const scores = allModels.map(({ id }, i) => ({ model_id: id, score: 5000 - i }))
+  return (url) => {
+    if (isSyncRead(url)) return Response.json([])
+    const offset = Number(url.searchParams.get('offset') ?? 0)
+    const limit = Math.min(SERVER_ROW_CAP, Number(url.searchParams.get('limit')))
+    const rows = table(url) === 'ai_models' ? allModels : scores
+    return Response.json(rows.slice(offset, offset + limit))
+  }
+}
+
+const expectedSlugs = (size) => ['alfa-0', ...Array.from({ length: size - 1 }, (_, i) => `familia-${i}`)]
+
+test('fetchRankingAAData fills every list when duplicates dominate the top scores', async () => {
+  const { result } = await withFetch(duplicateHeavySource(1200, 40), () => fetchRankingAAData())
+  assert.deepEqual(result.topIntelligence.map(({ slug }) => slug), expectedSlugs(12))
+  assert.deepEqual(result.topIntelligenceFull.map(({ slug }) => slug), expectedSlugs(30))
+  assert.deepEqual(result.topCoding.map(({ slug }) => slug), expectedSlugs(25))
+  assert.deepEqual(result.topElo.map(({ slug }) => slug), expectedSlugs(15))
+})
+
+test('fetchIntelligenceRanking fills the requested limit past the first 1000 rows', async () => {
+  const { result } = await withFetch(duplicateHeavySource(1200, 40), () => fetchIntelligenceRanking(30))
+  assert.deepEqual(result.map(({ slug }) => slug), expectedSlugs(30))
+})
+
+test('fetchIntelligenceRanking returns every family when there are fewer than requested', async () => {
+  const { result } = await withFetch(duplicateHeavySource(5, 3), () => fetchIntelligenceRanking(30))
+  assert.deepEqual(result.map(({ slug }) => slug), expectedSlugs(4))
+})
+
+test('a read that lands exactly on the page size asks for one more page and stops', async () => {
+  const { result, requests } = await withFetch(duplicateHeavySource(990, 10), () => fetchIntelligenceRanking(11))
+  assert.deepEqual(result.map(({ slug }) => slug), expectedSlugs(11))
+  assert.equal(requests.length, 4)
+})

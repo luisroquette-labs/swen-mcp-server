@@ -25,6 +25,17 @@ async function restGet<T>(path: string, rangeHeader?: string): Promise<T[]> {
   }
 }
 
+const PAGE_SIZE = 1000
+
+async function restGetAll<T>(path: string): Promise<T[]> {
+  const rows: T[] = []
+  while (true) {
+    const page = await restGet<T>(`${path}&limit=${PAGE_SIZE}&offset=${rows.length}`)
+    rows.push(...page)
+    if (page.length < PAGE_SIZE) return rows
+  }
+}
+
 const NEWS_FIELDS = 'slug,titulo,subtitulo,categoria,data_publicacao,updated_at,fonte,imagem_url'
 
 export async function fetchNewsList(opts: { limit: number; offset: number; category?: string }): Promise<NoticiaRow[]> {
@@ -87,11 +98,11 @@ interface RankingSourceRow {
 
 export async function fetchIntelligenceRanking(limit: number): Promise<RankingSourceRow[]> {
   const [models, scores] = await Promise.all([
-    restGet<{ id: string; slug: string; nome: string; empresa: string }>(
-      'ai_models?select=id,slug,nome,empresa&status=eq.ativo&limit=1500',
+    restGetAll<{ id: string; slug: string; nome: string; empresa: string }>(
+      'ai_models?select=id,slug,nome,empresa&status=eq.ativo&order=id.asc',
     ),
-    restGet<{ model_id: string; score: number; data_teste?: string | null }>(
-      'ai_benchmarks?select=model_id,score,data_teste&benchmark_nome=eq.AA%20Intelligence%20Index&order=score.desc&limit=1000',
+    restGetAll<{ model_id: string; score: number; data_teste?: string | null }>(
+      'ai_benchmarks?select=model_id,score,data_teste&benchmark_nome=eq.AA%20Intelligence%20Index&order=score.desc,id.asc',
     ),
   ])
   const freshScores = filterFreshScores(scores)

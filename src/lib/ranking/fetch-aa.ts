@@ -31,17 +31,23 @@ export interface BenchmarkTopRow {
   score: number
 }
 
-async function fetchBenchmarkScores(
-  benchmarkName: string,
-  limit = 100,
-  guardFreshness = true,
-): Promise<ScoreRow[]> {
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/ai_benchmarks?select=model_id,score,data_teste&benchmark_nome=eq.${encodeURIComponent(benchmarkName)}&order=score.desc&limit=${limit}`,
-    fetchOptions,
+const PAGE_SIZE = 1000
+
+async function fetchAllRows<T>(path: string): Promise<T[]> {
+  const rows: T[] = []
+  while (true) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}&limit=${PAGE_SIZE}&offset=${rows.length}`, fetchOptions)
+    if (!res.ok) return []
+    const page: T[] = await res.json()
+    rows.push(...page)
+    if (page.length < PAGE_SIZE) return rows
+  }
+}
+
+async function fetchBenchmarkScores(benchmarkName: string, guardFreshness = true): Promise<ScoreRow[]> {
+  const rows = await fetchAllRows<ScoreRow & { data_teste?: string | null }>(
+    `ai_benchmarks?select=model_id,score,data_teste&benchmark_nome=eq.${encodeURIComponent(benchmarkName)}&order=score.desc,id.asc`,
   )
-  if (!res.ok) return []
-  const rows: (ScoreRow & { data_teste?: string | null })[] = await res.json()
   return guardFreshness ? filterFreshScores(rows) : rows
 }
 
@@ -80,7 +86,7 @@ export function joinAndDedup(scores: ScoreRow[], models: Pick<ModelInfo, 'id' | 
 }
 
 function joinTop(scores: ScoreRow[], models: ModelInfo[], topN: number): BenchmarkTopRow[] {
-  return joinAndDedup(scores.slice(0, topN * 3), models).slice(0, topN)
+  return joinAndDedup(scores, models).slice(0, topN)
 }
 
 export interface RankingAAData {
@@ -114,11 +120,7 @@ export interface RankingAAData {
 
 export async function fetchRankingAAData(): Promise<RankingAAData> {
   const llmTypes = new Set(['texto', 'text', 'llm'])
-  const modelsRes = await fetch(
-    `${SUPABASE_URL}/rest/v1/ai_models?select=id,slug,nome,empresa,logo_url,tipo,velocidade_tokens_s,latencia_ttft,latencia_ttfa_s,preco_input_1m,context_window&status=eq.ativo&limit=1500`,
-    fetchOptions,
-  )
-  const fullModels: Array<
+  const fullModels = await fetchAllRows<
     ModelInfo & {
       tipo: string
       velocidade_tokens_s: number | null
@@ -127,7 +129,9 @@ export async function fetchRankingAAData(): Promise<RankingAAData> {
       preco_input_1m: number | null
       context_window: number | null
     }
-  > = modelsRes.ok ? await modelsRes.json() : []
+  >(
+    'ai_models?select=id,slug,nome,empresa,logo_url,tipo,velocidade_tokens_s,latencia_ttft,latencia_ttfa_s,preco_input_1m,context_window&status=eq.ativo&order=id.asc',
+  )
 
   const llmList = fullModels.filter((m) => llmTypes.has(m.tipo))
 
@@ -148,21 +152,21 @@ export async function fetchRankingAAData(): Promise<RankingAAData> {
     terminalBenchScores,
     tau2Scores,
   ] = await Promise.all([
-    fetchBenchmarkScores('AA Intelligence Index', 600),
-    fetchBenchmarkScores('AA Coding Index', 100),
-    fetchBenchmarkScores('LiveCodeBench', 100),
-    fetchBenchmarkScores('GPQA Diamond', 100),
-    fetchBenchmarkScores('HLE', 100),
-    fetchBenchmarkScores('MMLU-Pro', 100),
-    fetchBenchmarkScores('AIME 2025', 100),
-    fetchBenchmarkScores('MATH-500', 100),
-    fetchBenchmarkScores('AA Math Index', 100),
-    fetchBenchmarkScores('LMArena Elo', 100, false),
-    fetchBenchmarkScores('SciCode', 100),
-    fetchBenchmarkScores('IFBench', 100),
-    fetchBenchmarkScores('AA-LCR', 100),
-    fetchBenchmarkScores('Terminal-Bench Hard', 100),
-    fetchBenchmarkScores('Tau²-Bench', 100),
+    fetchBenchmarkScores('AA Intelligence Index'),
+    fetchBenchmarkScores('AA Coding Index'),
+    fetchBenchmarkScores('LiveCodeBench'),
+    fetchBenchmarkScores('GPQA Diamond'),
+    fetchBenchmarkScores('HLE'),
+    fetchBenchmarkScores('MMLU-Pro'),
+    fetchBenchmarkScores('AIME 2025'),
+    fetchBenchmarkScores('MATH-500'),
+    fetchBenchmarkScores('AA Math Index'),
+    fetchBenchmarkScores('LMArena Elo', false),
+    fetchBenchmarkScores('SciCode'),
+    fetchBenchmarkScores('IFBench'),
+    fetchBenchmarkScores('AA-LCR'),
+    fetchBenchmarkScores('Terminal-Bench Hard'),
+    fetchBenchmarkScores('Tau²-Bench'),
   ])
 
   let lastSyncDate: string | null = null
